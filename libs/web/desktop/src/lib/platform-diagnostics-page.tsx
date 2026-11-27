@@ -62,7 +62,7 @@ export function PlatformDiagnosticsPage() {
           <Field label="Distribution" value={snapshot.distribution} />
           <Field label="Architecture" value={snapshot.architecture ?? 'unknown'} />
           <Field label="Packaged" value={appInfo ? String(appInfo.isPackaged) : 'n/a (web)'} />
-          <Field label="macOS App Sandbox" value="Not declared — see DESKTOP_STORE_COMPLIANCE_AUDIT.md" />
+          <Field label="macOS App Sandbox" value="Not declared — see docs/release/app-store-compliance-audit.md" />
         </CardContent>
       </Card>
 

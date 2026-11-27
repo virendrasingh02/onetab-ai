@@ -37,7 +37,7 @@ Prompt: resolved preview, run on the agent's model, compare with a second model,
 ## Not done (honest gaps)
 
 - LLM: top-p/top-k, penalties, stop sequences, seed, reasoning effort, per-call timeout/retry, complexity/task routing — the AI gateway adapters only accept temperature + max tokens, so these are not shown.
-- Knowledge: upload/crawl/OCR/chunking/embedding model stay on the Knowledge page (linked); reranking, query rewriting/decomposition, multi-query, graph retrieval and per-document permissions don't exist in the backend.
+- Knowledge: upload/crawl/OCR/chunking/embedding model stay on the Knowledge page (linked); reranking, query rewriting/decomposition, and multi-query are not in the drawer. (**Update 2026-11-16:** Graphify-style Knowledge Graph & `ContextEngineService` graph retrieval, `KnowledgeExplorer`, Studio `knowledge-page.tsx`, and workflow graph nodes are now implemented in `libs/api/ai` and `apps/ai-agent-studio`.)
 - Tools: OpenAPI import, webhooks, custom functions, tool versioning/mocking, per-tool timeout/rate limits — not in the drawer.
 - Sub-agents: debate / human-in-the-loop as distinct modes, shared vs isolated memory, dynamic agent creation.
 - Prompt: Markdown textarea, not a rich editor; prompt history follows agent versions (no separate prompt versions).

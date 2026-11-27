@@ -86,7 +86,7 @@ const PRIORITY_STYLES: Record<Priority, string> = {
   LOW: 'border-border bg-surface-raised text-muted-foreground hover:bg-muted',
 };
 
-/** Semantic due date tone styles adhering to DESIGN.md §6.2 */
+/** Semantic due date tone styles adhering to docs/DESIGN.md §6.2 */
 const DUE_TONE_STYLES: Record<string, string> = {
   complete: 'border-success/25 bg-success/10 text-success-text',
   overdue:
@@ -97,7 +97,7 @@ const DUE_TONE_STYLES: Record<string, string> = {
 };
 
 /**
- * Base badge pill adhering to DESIGN.md §3 (rounded-sm for tags/chips)
+ * Base badge pill adhering to docs/DESIGN.md §3 (rounded-sm for tags/chips)
  * and §6.2 (soft appearance, text-meta, theme-fixed).
  */
 const PILL_BASE =

@@ -2,7 +2,7 @@
 
 Built on the existing marketplace (`@org/api-marketplace`, `@org/web-agents`) rather than beside it. Agent
 listings (AI Agent Studio "Publish to marketplace", seeded/community listings) now install through a
-server-confirmed lifecycle; apps/integrations keep the generic install.
+server-confirmed lifecycle; apps/integrations keep the generic install. (The Marketplace UI was subsequently refreshed on 2026-11-13 into two tabs — `Yours` and `Discover` — with shared card/row and grid/list views.)
 
 ## Layers (kept separate)
 

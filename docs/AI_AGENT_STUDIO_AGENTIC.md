@@ -1,8 +1,8 @@
 # AI Agent Studio: multi-agent and agentic runtime
 
-Status as of 2026-10-06. All of this is **uncommitted** on `main`.
+Status as of 2026-10-06 (triggers updated 2026-10-27; Knowledge Graph nodes & page added 2026-11-16).
 
-This pass delivers the first slice of the "Multi-Agent + Agentic Operating System" brief (73 sections). The canonical Studio is the standalone app `apps/ai-agent-studio` (the owner's decision, 2026-10-06). The backend is shared with the in-app Studio at `/w/:slug/ai` (see `AI_AGENT_STUDIO.md`).
+This pass delivers the first slice of the "Multi-Agent + Agentic Operating System" brief (73 sections). The canonical Studio is the standalone app `apps/ai-agent-studio` (owner decision, 2026-10-06), sharing backend services with the main web app. See [PLATFORM_ARCHITECTURE.md](PLATFORM_ARCHITECTURE.md) and [decisions.md](decisions.md) for current platform architecture and contracts.
 
 ## The finding that shaped this pass
 
@@ -114,7 +114,7 @@ Gotcha: the Studio's Vite server serves `@org/*` libs through `node_modules`, wh
 | 5 Agentic runtime: plan, observe, replan, retry, recovery, limits, guardrails | 🟡 | The tool loop, retries, backoff, error classes and limits exist. Missing: an explicit plan → evaluate → replan loop with completion criteria ("Agentic Mode"). |
 | 6 Memory + knowledge | 🟡 | `AIMemory` (workspace scope) and knowledge bases with retrieval exist. Missing: memory types and scopes (private / shared / episodic), a memory manager UI with real data (the memory tab is mock), and knowledge attached to teams or workflows. |
 | 7 Events + automation | 🟡 | Engine triggers (events, cron, webhook) exist. Missing: canvas trigger nodes wired to them. A canvas agent's backing workflow is `CANVAS_AGENT`, so nothing triggers it yet; map `TRIGGER_SCHEDULE` / `TRIGGER_APP_EVENT` to the engine trigger types. |
-| 8 Coworkers | 🟡 | Scheduler and Tracker are `AIAgent` coworkers with grants, handoff and monitors (`ECOSYSTEM_AUDIT.md`). Missing: a coworker as a Studio template and in the standalone UI. |
+| 8 Coworkers | ✅ | Expanded in [AI_COWORKERS_AUDIT.md](AI_COWORKERS_AUDIT.md): Ledger, Tracker, Shipper, Ada, Relay, and Scheduler with grants, handoff, monitors, and Studio roster UI. |
 | 9 Observability | 🟡 | Runs, steps, tokens, cost and live updates exist. The run console is real. The Executions page is now real. Missing: Agent Operations metrics with Recharts, agent health, and cost limits per agent / workspace. |
 | 10 Admin + security | 🟡 | Workspace isolation, RBAC, owner/admin management and the live-run gate exist. Missing: Builder / Operator roles, audit-log entries for agent events, and admin tool policy. |
 | 11 Polish | ⬜ | Mobile, a11y pass, command palette, keyboard shortcuts, and replacing the remaining mock pages. |

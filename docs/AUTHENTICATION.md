@@ -1,12 +1,12 @@
 # Authentication Architecture & Provider Integration Guide
 
-This document describes the unified authentication system implemented across the platform monorepo, covering Password, Magic Link, **Google OAuth 2.0 (with PKCE)**, and **Sign in with Apple**.
+This document describes the unified authentication system implemented across the platform monorepo (`@org/api-auth` and `@org/api-enterprise`), covering Email & Password, Magic Link, **Google OAuth 2.0 (with PKCE)**, **Sign in with Apple**, **TOTP 2FA**, **WebAuthn Passkeys**, **Desktop/Mobile Device Flows**, and **Enterprise SSO / SCIM**.
 
 ---
 
 ## 1. Architectural Overview
 
-The authentication system is built around a single, unified identity model. Regardless of the entry point (Email & Password, Magic Link, Google Login, or Apple Login), all authentication mechanisms resolve to the exact same internal `User` and session model.
+The authentication system is built around a single, unified identity model. Regardless of the entry point (Email & Password, Magic Link, Google Login, Apple Login, Passkey, or Enterprise SAML/OIDC SSO), all authentication mechanisms resolve to the exact same internal `User` and session model.
 
 ```mermaid
 flowchart TD
@@ -234,3 +234,17 @@ Under **Workspace Settings -> Security -> Sign-in Methods**:
    APPLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
    APPLE_AUTH_REDIRECT_URI="https://api.yourdomain.com/api/v1/auth/apple/callback"
    ```
+
+---
+
+## 9. Additional Auth, MFA & Enterprise Flows (`@org/api-auth`, `@org/api-enterprise`)
+
+Beyond Email/Password, Magic Link, Google OAuth 2.0, and Sign in with Apple, the live controllers (`libs/api/auth/src/lib/auth.controller.ts`, `libs/api/enterprise/src/lib/sso-auth.controller.ts`, `scim.controller.ts`) implement:
+
+- **TOTP 2FA**: `POST /api/v1/auth/2fa/totp/setup`, `verify`, `disable`, `POST /api/v1/auth/2fa/recovery-codes/regenerate`, and `POST /api/v1/auth/login/2fa`.
+- **WebAuthn Passkeys**: `@simplewebauthn/server` & `@simplewebauthn/browser` via `GET /api/v1/auth/webauthn/credentials`, `POST /api/v1/auth/webauthn/register/options`, `register`, `login/options`, `login`, and `DELETE /api/v1/auth/webauthn/credentials/:id` (configured with `WEBAUTHN_RP_ID`, `WEBAUTHN_RP_NAME`, `WEBAUTHN_ORIGINS`).
+- **Device Authorization / Mobile Pairing**: `POST /api/v1/auth/device/create`, `GET /api/v1/auth/device/info`, `POST /api/v1/auth/device/approve`, `reject`, `status`, and `exchange`.
+- **Native Mobile Refresh Flow**: `apps/mobile` stores the refresh token in OS secure storage (`expo-secure-store`) and exchanges it via the `POST /api/v1/auth/refresh` body rather than browser cookies.
+- **Session Management & Security Overview**: `GET /api/v1/auth/sessions`, `DELETE /api/v1/auth/sessions/:id`, `POST /api/v1/auth/sessions/revoke-others`, `POST /api/v1/auth/logout-all`, and `GET /api/v1/auth/security-overview`.
+- **Bot & Brute-Force Guards**: Global `account` throttler (`LOGIN_ACCOUNT_LIMIT`) on login routes and optional `CaptchaGuard` (Cloudflare Turnstile / hCaptcha / reCAPTCHA via `CAPTCHA_SECRET_KEY`).
+- **Enterprise SSO & SCIM v2**: SAML 2.0 (using `xml-crypto` digest + signature verification) and OIDC SSO under `/api/v1/auth/sso/*` (with org-verified email domain checks) plus RFC 7643/7644 SCIM v2 provisioning under `/api/v1/scim/v2/*` guarded by `ScimBearerGuard`.

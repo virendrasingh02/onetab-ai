@@ -10,5 +10,5 @@ export const microsoftStorePolicy: DistributionPolicy = {
     'MSIX packages are serviced by the Store; a bundled self-updater is ' +
     'redundant and against Store policy, hence appUpdates is restricted. ' +
     'No electron-builder "appx" target exists yet — this policy is ready for ' +
-    'when one does; see DESKTOP_STORE_COMPLIANCE_AUDIT.md.',
+    'when one does; see docs/release/app-store-compliance-audit.md.',
 };

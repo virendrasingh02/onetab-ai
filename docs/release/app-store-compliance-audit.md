@@ -1,7 +1,7 @@
 # App Store Compliance Audit
 
-**Date:** 2026-11-05 · **Branch:** `feat/desktop-app-rail` (uncommitted) · **Base commit:** `12da6a8`
-**Replaces for release purposes:** `DESKTOP_STORE_COMPLIANCE_AUDIT.md` (2026-08-24).
+**Date:** 2026-11-05 · **Branch:** `feat/desktop-app-rail` (uncommitted) · **Base commit:** `12da6a8` (later updated on `main` to Electron `45.3.3` / Nx `24.0.6` and `apps/mobile` offline action queue)
+**Supersedes:** the earlier 2026-08-24 `DESKTOP_STORE_COMPLIANCE_AUDIT.md` (removed in docs cleanup).
 
 Statuses: **PASS** verified compliant · **FAIL** confirmed issue · **PARTIAL** implemented, not fully verified · **NOT APPLICABLE** · **MANUAL REQUIRED** needs credentials, portal access, legal review or a physical device.
 
@@ -225,7 +225,7 @@ If a signed Mac build crashes at launch, check the removed entitlements first.
 | Transit encryption               | Enforced for production mobile and desktop release builds. Server TLS is deployment config                         | PARTIAL                 |
 | Encryption at rest               | Integration secrets encrypted by `IntegrationEncryptionService`. Database and blob storage depend on hosting       | MANUAL REQUIRED         |
 | OAuth revocation                 | Revoked on account deletion through `disconnectIntegration`; provider failures are logged and tokens still deleted | PARTIAL                 |
-| Tenant isolation                 | Not re-audited; see `PLATFORM_WORKSPACE_ISOLATION_AUDIT.md`                                                        | Not re-verified         |
+| Tenant isolation                 | Application-level (`WorkspaceRoleGuard` + `workspaceId` filters + workspace-scoped appearance/SSE); DB RLS remains open (see `docs/SECURITY_AUDIT_2026-10-22.md`) | Partial (not re-audited) |
 | Secrets in the repository        | No `.env`, keystore or certificate tracked                                                                         | PASS                    |
 | Backup retention                 | No documented schedule, and the deletion copy says "normal schedule"                                               | MANUAL REQUIRED         |
 | AI disclosure on web and desktop | The consent gate is mobile only                                                                                    | MANUAL REQUIRED (legal) |

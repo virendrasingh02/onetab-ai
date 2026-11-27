@@ -1,16 +1,16 @@
 # DESIGN.md
 
-Visual and structural conventions for this project.
+Visual and structural conventions for this project (`libs/shared/design-system` and `libs/shared/ui`).
+
+> **Palette & tokens source of truth:** In this repository, live tokens live in `libs/shared/design-system/src/styles/theme.css` (using the green-ink / mint `#60c686` base palette plus accent overrides) and their TypeScript mirror `libs/shared/design-system/src/lib/tokens.ts`. Rules below document the contract implemented there alongside `@org/ui` primitives.
 
 This is a **spec, not a dependency**. It works on top of the shadcn/ui + Radix components already
-in `components/ui/`. Nothing here requires installing another library. Adopting it means:
+in `libs/shared/ui`. Nothing here requires installing another library. Adopting it means:
 
-1. pasting the CSS variables in §2 into your global stylesheet,
-2. wiring the four theming axes — mode, palette, radius, density (§2.5–2.12),
-3. adding a few variants to `button.tsx`, `badge.tsx`, and `alert.tsx` (§6),
+1. maintaining the CSS variables in `libs/shared/design-system/src/styles/theme.css`,
+2. wiring the four theming axes — mode, palette/accent, radius, density (§2.5–2.12),
+3. using shared variants on `button.tsx`, `badge.tsx`, `alert.tsx`, `field`, and `menu-styles.ts` (§6),
 4. following the sizing, spacing, and state conventions everywhere else.
-
-Existing components keep working while you migrate — the new tokens are additive.
 
 ---
 
@@ -141,9 +141,9 @@ another you get combinatorial CSS that nobody can reason about.
 | Axis | Carrier | Values |
 |---|---|---|
 | Mode | `.dark` class on `<html>` | light · dark |
-| Palette | `data-theme` on `<html>` | `default` · your presets |
-| Radius | `data-radius` on `<html>` | `none` · `sm` · `md` · `lg` |
-| Density | `data-density` on `<html>` | `comfortable` · `compact` |
+| Palette / Accent | `data-accent` / `data-theme` on `<html>` | `default` · accent & theme presets |
+| Radius | `data-radius` on `<html>` | `xs` · `sm` · `md` (default) · `lg` · `xl` |
+| Density | `data-density` on `<html>` | `compact` · `default` · `comfortable` |
 
 ```html
 <html class="dark" data-theme="ocean" data-radius="md" data-density="compact">
@@ -225,92 +225,38 @@ block, or specificity fights start.
 
 ### 2.7 Radius axis
 
-`--radius` is the only variable; the aliases in §3 derive from it.
+The full t-shirt scale (`--radius-xs` through `--radius-3xl`) and semantic aliases (`--radius-card`, `--radius-btn`, `--radius-input`, `--radius-popup`, `--radius-dialog`, `--radius-menu`, `--radius-menu-item`) are implemented in `libs/shared/design-system/src/styles/theme.css` (mirrored in `tokens.ts`):
 
 ```css
-[data-radius='none'] { --radius: 0rem;     }
-[data-radius='sm']   { --radius: 0.375rem; }
-[data-radius='md']   { --radius: 0.625rem; } /* default */
-[data-radius='lg']   { --radius: 1rem;     }
-```
-
-At `none`, `calc(var(--radius) - 4px)` goes negative. Clamp the aliases:
-
-```css
-@theme inline {
-  --radius-sm: max(0px, calc(var(--radius) - 4px));
-  --radius-md: max(0px, calc(var(--radius) - 2px));
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-}
+/* Presets on [data-radius]: xs | sm | md (default) | lg | xl */
+--radius-card:      var(--radius-md);  /* 8px at default md */
+--radius-btn:       var(--radius-lg);  /* 10px at default md */
+--radius-input:     var(--radius-lg);
+--radius-popup:     var(--radius-md);
+--radius-dialog:    var(--radius-xl);  /* 12px at default md */
+--radius-menu:      var(--radius-xl);  /* 12px floating menu surface */
+--radius-menu-item: var(--radius-md);  /* 8px menu rows inside p-1 */
 ```
 
 ### 2.8 Density axis
 
-Density changes control and row heights only — never font size, never radius, never color.
+`DENSITIES = ['compact', 'default', 'comfortable']` in `libs/shared/design-system/src/lib/tokens.ts`. Density adjusts control and row heights only — never font size, radius, or color.
 
-```css
-:root,
-[data-density='comfortable'] {
-  --control-h-sm: 2rem;     /* 32 */
-  --control-h:    2.25rem;  /* 36 */
-  --control-h-lg: 2.5rem;   /* 40 */
-  --row-h:        3rem;     /* 48 */
-  --card-p:       1.5rem;   /* 24 */
-}
+### 2.9 Theme & Token Registry (`libs/shared/design-system`)
 
-[data-density='compact'] {
-  --control-h-sm: 1.75rem;  /* 28 */
-  --control-h:    2rem;     /* 32 */
-  --control-h-lg: 2.25rem;  /* 36 */
-  --row-h:        2.25rem;  /* 36 */
-  --card-p:       1rem;     /* 16 */
-}
-```
+`libs/shared/design-system/src/lib/tokens.ts` exports `colorTokens`, `DENSITIES`, `RADII`, `radiusScale`, `radiusTokens`, `fontSizeTokens`, `spacingScale`, and `typography`.
 
-Consume them in `cva` with arbitrary values instead of fixed `h-9`:
+#### Small-type & half-step typography ramp (`theme.css` / `tokens.ts`)
+- `text-3xs` (`9px` / `12px`) — dense micro labels (avatar initials, tiny pills)
+- `text-2xs` (`10px` / `14px`) — badges, counters, kbd hints, section eyebrows
+- `text-meta` (`11px` / `16px`) — secondary labels, timestamps, table meta, helper text
+- `text-body-sm` (`13px` / `18px`) — dense list rows, nav items, menu rows, file names
+- `text-body-lg` (`15px` / `22px`) — emphasised list/card titles
+- `text-message` (`15px` / `1.5`) — chat messages & composer preview
+- `text-stat` (`28px` / `34px`) — KPI / metric numerals
 
-```ts
-// Tailwind v4
-size: { sm: 'h-(--control-h-sm) px-3 text-xs', default: 'h-(--control-h) px-4 text-sm' }
-
-// Tailwind v3
-size: { sm: 'h-[var(--control-h-sm)] px-3 text-xs', default: 'h-[var(--control-h)] px-4 text-sm' }
-```
-
-If you don't need density switching, skip this axis entirely and keep the literal heights from §6.
-Half-adopting it (some components on variables, some on `h-9`) is worse than not adopting it.
-
-### 2.9 Theme registry
-
-One TypeScript file is the source of truth for the switcher UI. If a preset isn't here, it doesn't
-exist as far as the app is concerned.
-
-```ts
-// lib/themes.ts
-export const THEMES = [
-  { id: 'default', label: 'Neutral', swatch: 'oklch(0.205 0 0)' },
-  { id: 'ocean',   label: 'Ocean',   swatch: 'oklch(0.55 0.15 230)' },
-] as const
-
-export const RADII     = ['none', 'sm', 'md', 'lg'] as const
-export const DENSITIES = ['comfortable', 'compact'] as const
-
-export type ThemeId = (typeof THEMES)[number]['id']
-export type Radius  = (typeof RADII)[number]
-export type Density = (typeof DENSITIES)[number]
-
-export const THEME_DEFAULTS = {
-  theme: 'default' as ThemeId,
-  radius: 'md' as Radius,
-  density: 'comfortable' as Density,
-}
-
-export const STORAGE_KEY = 'ui-prefs'
-```
-
-Swatches are literal color values on purpose — a switcher has to render a color the user hasn't
-selected yet, so it can't read it from `var()`.
+#### Unified Linear-style menu recipe (`libs/shared/ui/src/lib/components/menu-styles.ts`)
+Dropdowns, selects, comboboxes, menubars, and context menus share `menuSurfaceBase` (`rounded-menu` 12px surface, `border`, `p-1`, `shadow-overlay`) and `menuItemClasses` (`min-h-7` / `pointer-coarse:min-h-9`, `rounded-menu-item` 8px, `text-body-sm` 13px regular text, trailing check indicator).
 
 ### 2.10 Runtime switching
 

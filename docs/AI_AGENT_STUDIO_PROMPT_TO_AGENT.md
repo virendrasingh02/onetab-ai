@@ -1,8 +1,8 @@
 # AI Agent Studio: prompt-to-agent and the Agent Copilot
 
-Status as of 2026-10-06. All of this is **uncommitted** on `main`.
+Status as of 2026-10-06.
 
-This pass delivers the "Prompt-to-Agent + Agentic Workflow Builder" brief (44 sections) on the standalone Studio, `apps/ai-agent-studio`. It builds on the multi-agent runtime pass described in `AI_AGENT_STUDIO_AGENTIC.md`.
+This pass delivers the "Prompt-to-Agent + Agentic Workflow Builder" brief (44 sections) on the standalone Studio, `apps/ai-agent-studio`. It builds on the multi-agent runtime pass described in [AI_AGENT_STUDIO_AGENTIC.md](AI_AGENT_STUDIO_AGENTIC.md).
 
 ## What it does
 
@@ -102,7 +102,7 @@ The Copilot is the right-hand panel on the agent canvas. It replaces the simulat
 | 7 | Agent generation | 🟡 Identity, instructions, the workspace default model and retries. A fallback model, context window, token limits and concurrency aren't generated. |
 | 8–10, 19–20, 25–26 | NL editing, Copilot, suggestions, debugging, optimization, versions, NL diff | ✅ |
 | 12–14 | Connection Center, Knowledge Base builder, schema-driven tool configuration UI | ⬜ The plan links to the existing Integrations hub and Knowledge page. No new unified center was built. |
-| 16 | Explicit plan → evaluate → replan loop | 🟡 The tool loop exists. Agentic Mode is still open (see `AI_AGENT_STUDIO_AGENTIC.md`). |
+| 16 | Explicit plan → evaluate → replan loop | 🟡 The tool loop exists. Agentic Mode is still open (see [AI_AGENT_STUDIO_AGENTIC.md](AI_AGENT_STUDIO_AGENTIC.md)). |
 | 17–18 | Live execution view, Test mode | ✅ The existing run console, now reached from Create and the Copilot. |
 | 21, 30 | Templates, Agent Home | ✅ Prompt templates by domain. The Home prompt, with suggestions from connected apps. |
 | 22, 39–40 | Layout, performance, accessibility | 🟡 Canvas + Copilot panel, which becomes an overlay on small screens. Labels, `aria-live`, focus on the plan and keyboard submit are in place, but there was no screen-reader audit and no streaming. |

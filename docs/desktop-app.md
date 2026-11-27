@@ -253,9 +253,7 @@ the contract with `satisfies`, so a rename that misses a file fails to compile.
 question — "should this feature be shown, and if not, what happens instead" —
 is answered by `@org/platform` (`libs/shared/platform`), a small,
 Electron-agnostic engine, plus the hooks in `@org/web-desktop` that feed it a
-live snapshot. See `DESKTOP_STORE_COMPLIANCE_AUDIT.md` for the audit this was
-built from and what it deliberately does not cover yet (Store packaging,
-signing, a remote config backend).
+live snapshot. See [`docs/release/app-store-compliance-audit.md`](release/app-store-compliance-audit.md) for the release compliance audit and what store distribution work remains (Store packaging, signing, remote config).
 
 ```tsx
 import { useFeature, FeatureRoute, featureManager } from '@org/web-desktop';

@@ -22,31 +22,37 @@ This document provides complete instructions for running, configuring, managing,
 
 ```mermaid
 graph TD
-    subgraph Frontends
+    subgraph Clients
         WEB["React Web App (apps/web)"]
         ADMIN["React Admin App (apps/admin)"]
+        STUDIO["AI Agent Studio (apps/ai-agent-studio)"]
+        DESKTOP["Electron Desktop (apps/desktop)"]
+        MOBILE["Expo Mobile (apps/mobile)"]
     end
 
     subgraph Backend Boundary
         API["NestJS API (apps/api)"]
     end
 
-    subgraph Local Infrastructure Services
-        PG[("PostgreSQL\n:5432")]
-        REDIS[("Redis\n:6379")]
+    subgraph Infrastructure Services
+        PG[("PostgreSQL 16\n:5432")]
+        REDIS[("Redis 7\n:6379")]
         MATRIX["Matrix Synapse\n:8008"]
-        MINIO["MinIO S3\n:9000 / :9001"]
+        MINIO["Object Storage (local or MinIO/S3)\n:9000 / :9001"]
         MEILI["Meilisearch\n:7700"]
         OLLAMA["Ollama AI\n:11434"]
         QDRANT[("Qdrant Vector DB\n:6333")]
     end
 
-    WEB -->|HTTP / REST| API
+    WEB -->|HTTP / REST + SSE| API
     ADMIN -->|HTTP / REST| API
+    STUDIO -->|HTTP / REST + SSE| API
+    DESKTOP -->|HTTP / REST + SSE| API
+    MOBILE -->|HTTP / REST| API
     API -->|@org/database| PG
-    API -->|@org/api-cache| REDIS
-    API -->|@org/api-matrix & @org/matrix-client| MATRIX
-    API -->|@org/api-storage| MINIO
+    API -->|@org/api-cache & @org/api-realtime| REDIS
+    API -->|@org/api-matrix| MATRIX
+    API -->|@org/api-storage (STORAGE_DRIVER)| MINIO
     API -->|@org/api-search| MEILI
     API -->|@org/api-ai| OLLAMA
     API -->|@org/api-ai| QDRANT
@@ -55,13 +61,13 @@ graph TD
     classDef backend fill:#0f172a,stroke:#10b981,stroke-width:2px,color:#fff;
     classDef infra fill:#1e1035,stroke:#8b5cf6,stroke-width:2px,color:#fff;
 
-    class WEB,ADMIN frontend;
+    class WEB,ADMIN,STUDIO,DESKTOP,MOBILE frontend;
     class API backend;
     class PG,REDIS,MATRIX,MINIO,MEILI,OLLAMA,QDRANT infra;
 ```
 
 > [!IMPORTANT]
-> The frontends **never** communicate with Matrix, MinIO, or Qdrant directly. All communication is routed through the NestJS backend abstraction layer.
+> Authenticated API traffic flows through `apps/api`. For real-time messaging, web/desktop/mobile clients also connect to Matrix Synapse using sessions minted via `POST /api/v1/matrix/session` (confined to `@org/matrix-client` on web/desktop). For file uploads, set `STORAGE_DRIVER=s3` in multi-replica or deployed environments (default `local` uses `.storage/`).
 
 ---
 

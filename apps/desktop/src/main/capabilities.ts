@@ -16,7 +16,7 @@ export function isMasBuild(): boolean {
  * True inside an MSIX/APPX (Microsoft Store) package. `process.windowsStore`
  * is Electron's own flag for this — real, but currently untested end-to-end:
  * no `appx` electron-builder target exists yet to produce a build that would
- * set it. See DESKTOP_STORE_COMPLIANCE_AUDIT.md.
+ * set it. See `docs/release/app-store-compliance-audit.md`.
  */
 export function isWindowsStoreBuild(): boolean {
   return process.platform === 'win32' && Boolean(process.windowsStore);

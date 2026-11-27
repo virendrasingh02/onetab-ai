@@ -14,5 +14,5 @@ export const appleAppStorePolicy: DistributionPolicy = {
     '(apps/desktop/resources/entitlements.mac.plist) do not yet declare ' +
     'com.apple.security.app-sandbox, so the app is not actually sandboxed and ' +
     'is not eligible for submission at all until that work is done — see ' +
-    'DESKTOP_STORE_COMPLIANCE_AUDIT.md before treating this policy as load-bearing.',
+    'docs/release/app-store-compliance-audit.md before treating this policy as load-bearing.',
 };

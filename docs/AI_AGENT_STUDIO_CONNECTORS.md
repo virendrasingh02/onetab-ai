@@ -1,8 +1,8 @@
 # AI Agent Studio: connectors as agent building blocks
 
-Status as of 2026-10-08. All of this is **uncommitted** on `main`.
+Status as of 2026-10-08 (expanded through 2026-10-22; see [INTEGRATION_SYSTEM.md](INTEGRATION_SYSTEM.md) for the full 40+ adapter list in `IntegrationsModule`).
 
-This pass covers the "Agentic AI Platform: AI Agent Studio + App Connectors" brief (66 sections). It builds on the runtime, multi-agent and prompt-to-agent passes (`AI_AGENT_STUDIO_AGENTIC.md`, `AI_AGENT_STUDIO_PROMPT_TO_AGENT.md`). The canonical Studio is still `apps/ai-agent-studio`.
+This pass covers the "Agentic AI Platform: AI Agent Studio + App Connectors" brief (66 sections). It builds on the runtime, multi-agent and prompt-to-agent passes ([AI_AGENT_STUDIO_AGENTIC.md](AI_AGENT_STUDIO_AGENTIC.md), [AI_AGENT_STUDIO_PROMPT_TO_AGENT.md](AI_AGENT_STUDIO_PROMPT_TO_AGENT.md)). The canonical Studio is `apps/ai-agent-studio`.
 
 ## The finding that shaped this pass
 

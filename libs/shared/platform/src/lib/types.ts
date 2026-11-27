@@ -6,7 +6,7 @@
  * a future mobile shell later). This package only knows how to take a
  * `PlatformSnapshot` someone else assembled and decide what a feature's
  * state should be. See `docs/desktop-app.md` and
- * `DESKTOP_STORE_COMPLIANCE_AUDIT.md` for how the concrete values are derived.
+ * `docs/release/app-store-compliance-audit.md` for how the concrete values are derived.
  */
 
 /** Normalized OS/target — not `process.platform`; see the runtime's own mapping. */
@@ -24,10 +24,10 @@ export type Distribution = 'direct' | 'microsoft-store' | 'mac-app-store' | 'web
 
 /**
  * Account tier gating. No feature in `FEATURE_REGISTRY` sets `requiredPlan`
- * today — the product has no real billing/entitlements backend yet (billing
- * is a client-side `useState` simulation; see `PLATFORM_AUDIT_REPORT.md`
- * §4-B2). The type and the `REQUIRES_PLAN` state exist so a real plan check
- * can be dropped into `evaluateFeature` later without a schema change.
+ * today — desktop capability gating does not yet check workspace subscription
+ * tiers (workspace billing lives in `libs/api/workspace/src/lib/billing`). The
+ * type and the `REQUIRES_PLAN` state exist so a real plan check can be dropped
+ * into `evaluateFeature` later without a schema change.
  */
 export type PlanTier = 'starter' | 'free' | 'pro' | 'business' | 'enterprise';
 

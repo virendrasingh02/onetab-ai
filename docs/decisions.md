@@ -2,8 +2,10 @@
 
 **Document Version:** 1.0.0  
 **Phase:** Phase 0 (Audit, Foundations, Decisions)  
-**Date:** 2026-09-29  
+**Date:** 2026-09-29 (updated for post-Phase-0 architecture)  
 **Repository:** `onetab-ai`
+
+> **Status note:** Phase 0 contracts below (`WorkflowGraphDefinition` v1.0.0, `NodeRegistryDefinition`, `AIExecution` tracing, RBAC/AES-256-GCM secrets, `EventEmitter2` events) shipped and evolved across the October–November 2026 passes. See [AI_AGENT_STUDIO_AGENTIC.md](AI_AGENT_STUDIO_AGENTIC.md), [AI_AGENT_STUDIO_MODULES.md](AI_AGENT_STUDIO_MODULES.md), [AI_AGENT_STUDIO_CONNECTORS.md](AI_AGENT_STUDIO_CONNECTORS.md), and [PLATFORM_ARCHITECTURE.md](PLATFORM_ARCHITECTURE.md) for the current Studio runtime and Knowledge Graph additions.
 
 ---
 

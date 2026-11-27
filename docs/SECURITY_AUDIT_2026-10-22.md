@@ -3,6 +3,8 @@
 Scope: Nx monorepo (API, web, desktop, admin, studio). Method: code review by area, fixes, regression tests.
 Verification run: `nx test` on 14 API libs (all pass), `typecheck`/`lint` on 18 touched projects (0 errors), `nx build @org/web` and `@org/api` (pass), `npm audit`. **Not done:** live penetration test, browser run of the CSP / CAPTCHA widget, running against a real IdP, Postgres RLS.
 
+> **Follow-up (2026-11-05):** Account deletion, user blocking/reporting, text/image/AI content moderation (`ContentModerationService`), and packaged Electron security hardening (fuses, local static server DNS rebinding/crash fixes, encrypted-only tokens) shipped in [release/app-store-compliance-audit.md](release/app-store-compliance-audit.md).
+
 ## Status per checklist item
 
 | # | Area | Status | Evidence |

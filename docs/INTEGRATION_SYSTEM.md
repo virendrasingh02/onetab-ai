@@ -1,48 +1,52 @@
 # Multi-App API Integration System Documentation
 
-This document provides a comprehensive developer and operational guide for Onetab AI's **Multi-App API Integration System**.
+This document provides a developer and operational overview for Onetab AI's **Multi-App API Integration System** (`@org/api-integrations` in `libs/api/integrations`). See [AI_AGENT_STUDIO_CONNECTORS.md](AI_AGENT_STUDIO_CONNECTORS.md) for connector manifests, polling/webhook triggers, output schemas, connector groups, and Studio wiring.
 
 ---
 
 ## 1. Architectural Overview
 
-The system uses a layered provider-adapter architecture connecting frontend applications to external services through standardized protocols:
+The system uses a layered provider-adapter architecture connecting the web Integration Hub, AI Agent Studio, AI Coworkers, and workflow engine to external services through standardized protocols:
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                       Frontend Layer                        │
-│   Integration Hub UI, Gmail Viewer, Custom API Modal       │
-└──────────────────────────────┬──────────────────────────────┘
-                               │ HTTPS / REST
-┌──────────────────────────────▼──────────────────────────────┐
-│                    Backend API Gateway                      │
-│   IntegrationsController & WebhooksController               │
-│   (Guarded by WorkspaceRoleGuard & User Ownership)          │
-└──────────────────────────────┬──────────────────────────────┘
-                               │
-┌──────────────────────────────▼──────────────────────────────┐
-│                  Integration Core Layer                     │
-│   ├── IntegrationManagerService (Provider Registry)         │
-│   ├── IntegrationEncryptionService (AES-256-GCM)            │
-│   ├── SSRFGuardService (Private IP / DNS Validator)         │
-│   ├── OAuthService (CSRF State / PKCE)                      │
-│   ├── WebhookService (HMAC & Idempotency Deduplication)     │
-│   ├── IntegrationSyncService (Queue Worker & Backoff)       │
-│   └── IntegrationLoggerService (Redaction & Audits)         │
-└──────────────────────────────┬──────────────────────────────┘
-                               │
-┌──────────────────────────────▼──────────────────────────────┐
-│                     Provider Adapters                       │
-│   ├── GmailProvider (Google OAuth2 + Gmail API v1)          │
-│   ├── CustomApiProvider (Generic REST + SSRF Shield)        │
-│   ├── OneTabAppProvider (Internal platform bridge)          │
-│   └── [Future: Slack, Notion, MS 365, CRM Adapters]         │
-└──────────────────────────────┬──────────────────────────────┘
-                               │
-┌──────────────────────────────▼──────────────────────────────┐
-│                      External Services                      │
-│   Google Workspace, External REST Endpoints, Webhooks       │
-└─────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────┐
+│                           Frontend Layer                             │
+│   Integration Hub UI · Studio Connectors · Coworkers · Slack Import  │
+└──────────────────────────────────┬───────────────────────────────────┘
+                                   │ HTTPS / REST
+┌──────────────────────────────────▼───────────────────────────────────┐
+│                         Backend API Gateway                          │
+│   IntegrationsController · ConnectorsController · OAuthAppsController│
+│   ConnectorGroupsController · ChannelAppsController · Webhooks       │
+│   (Guarded by WorkspaceRoleGuard, Ownership & Permission checks)     │
+└──────────────────────────────────┬───────────────────────────────────┘
+                                   │
+┌──────────────────────────────────▼───────────────────────────────────┐
+│                       Integration Core Layer                         │
+│   ├── IntegrationManagerService (Provider Registry)                  │
+│   ├── ConnectorRegistryService & CustomConnectorsService             │
+│   ├── ConnectorGroupsService & OAuthAppCredentialsService            │
+│   ├── IntegrationEncryptionService (AES-256-GCM)                     │
+│   ├── SSRFGuardService (Private IP / DNS Validator)                  │
+│   ├── OAuthService (CSRF State / PKCE) & WebhookService / Triggers   │
+│   ├── IntegrationSyncService & IntegrationLoggerService              │
+│   └── MigrationEngineService (Slack API & Export Importer)           │
+└──────────────────────────────────┬───────────────────────────────────┘
+                                   │
+┌──────────────────────────────────▼───────────────────────────────────┐
+│                      Provider Adapters (40+)                         │
+│   Google Workspace (Gmail, Calendar, Drive, Docs, Sheets)            │
+│   Comms & Social (Slack, MS Teams, WhatsApp, Telegram, SendGrid,     │
+│                   YouTube, LinkedIn, Instagram)                      │
+│   Dev & Infra (GitHub, GitLab, Bitbucket, CircleCI, Vercel, Linear,  │
+│                Jira)                                                 │
+│   Work & Data (Notion, ClickUp, Asana, Trello, Airtable, WordPress)  │
+│   CRM, Finance & HR (HubSpot, Salesforce, Zendesk, Intercom, Stripe, │
+│                      Shopify, WooCommerce, Razorpay, QuickBooks,     │
+│                      Xero, DocuSign, BambooHR, Zoho People)          │
+│   Generic & Platform (CustomApi, CustomConnector, OneTabApp,         │
+│                       Attendance)                                    │
+└──────────────────────────────────────────────────────────────────────┘
 ```
 
 ---

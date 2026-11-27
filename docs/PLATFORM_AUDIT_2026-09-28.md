@@ -1,10 +1,15 @@
 # Platform audit, AI unification & security pass — 2026-09-28
 
 **Scope:** the "Complete Platform Audit, Refactoring, UX Optimization & Security
-Implementation" brief. This pass built on the 2026-08-21 audit
-(`PLATFORM_AUDIT_REPORT.md`, left unchanged) and concentrated where that audit
+Implementation" brief. This pass built on the August 2026 platform audit
+(now superseded and removed) and concentrated where earlier passes
 found the most fake or duplicated behaviour: the AI layer (agents, coworkers,
 workflows, MCP, approvals) and the security of everything it can reach.
+
+> **Updates since 2026-09-28:**
+> - **Canonical AI Agent Studio (`2026-10-06`)**: `apps/ai-agent-studio` was adopted as the canonical Studio UI rather than deleting it — see [AI_AGENT_STUDIO_AGENTIC.md](AI_AGENT_STUDIO_AGENTIC.md), [AI_AGENT_STUDIO_PROMPT_TO_AGENT.md](AI_AGENT_STUDIO_PROMPT_TO_AGENT.md), [AI_AGENT_STUDIO_MODULES.md](AI_AGENT_STUDIO_MODULES.md), and [AI_AGENT_STUDIO_CONNECTORS.md](AI_AGENT_STUDIO_CONNECTORS.md).
+> - **Security, Realtime, Coworkers & Marketplace (`Oct 2026`)**: See [AI_COWORKERS_AUDIT.md](AI_COWORKERS_AUDIT.md), [REALTIME_DELIVERY_AUDIT.md](REALTIME_DELIVERY_AUDIT.md), [SECURITY_AUDIT_2026-10-22.md](SECURITY_AUDIT_2026-10-22.md), and [AGENT_INSTALL.md](AGENT_INSTALL.md).
+> - **Performance, Compliance, Knowledge Graph & Mobile (`Nov 2026`)**: Bundle splitting ([PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md)), store compliance & moderation ([release/app-store-compliance-audit.md](release/app-store-compliance-audit.md)), Nx 24 / Vitest 5.1 / Electron 45 upgrades, Graphify-style Knowledge Graph (`libs/api/ai`), and Expo mobile app (`apps/mobile`).
 
 **State:** all changes are uncommitted on `main`. Two new migrations were
 applied to the dev database and must be committed with the code. Nothing was

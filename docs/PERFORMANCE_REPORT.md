@@ -1,8 +1,7 @@
 # Production build performance report
 
 Measured 2026-11-04 on Windows 11, 20 threads, Node 26.13, Vite 8.3.5 (Rolldown 1.2.15),
-Nx 23.1. Baseline is commit `e94b1a2`. Every number below comes from a build or a live
-run; nothing is estimated. Reproduce with `npm run build`, then `npm run analyze:bundles`.
+Nx 23.1 (toolchain subsequently upgraded on `main` to Nx 24.0.6, Vite ^8.3.8, Electron ^45.3.3). Baseline is commit `e94b1a2`. Every number below comes from a build or a live run; nothing is estimated. Reproduce with `npm run build`, then `npm run analyze:bundles`.
 
 "Initial" means what must download before the app can run: `index.html`'s scripts and
 stylesheets plus everything they statically import, walked with an ES module lexer.
